@@ -1,0 +1,2210 @@
+================================================================================
+ИСХОДНЫЙ КОД ПРОЕКТА
+Директория: C:\Users\MSI\Desktop\Neuro\neuronaft-app
+Всего файлов: 24
+================================================================================
+
+
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+КАТЕГОРИЯ: CSS (10 файлов)
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\App.css                                                            ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\App.css             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\AuthScreen.css                                          ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\AuthScreen.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.auth-container {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-deep);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    /* Декоративные элементы на фоне */
+    background-image: radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 1200px;
+    height: 80vh;
+    min-height: 600px;
+    background-color: var(--bg-dark);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-light);
+}
+
+/* --- ЛЕВАЯ ЧАСТЬ (СЛАЙДЕР) --- */
+.auth-slider-section {
+    flex: 1;
+    position: relative;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.slider-image-container {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.slider-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slider-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(15, 15, 25, 0.9) 0%, transparent 100%);
+}
+
+.slider-text-content {
+    position: absolute;
+    bottom: 80px;
+    left: 30px;
+    right: 30px;
+    z-index: 2;
+}
+
+.slider-text-content h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.slider-text-content p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 80%;
+}
+
+.progress-bars-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.progress-item {
+    flex: 1;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-title {
+    font-size: 0.75rem;
+    color: var(--text-disabled);
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.progress-title.active {
+    color: #a8a9c2;
+}
+
+.progress-track {
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--neon-purple);
+    border-radius: 4px;
+}
+
+/* --- ПРАВАЯ ЧАСТЬ (ФОРМА) --- */
+.auth-form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-placeholder {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    color: var(--neon-purple);
+}
+
+.welcome-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.welcome-subtitle {
+    font-size: 0.9rem;
+    color: #7b7c9e;
+}
+
+.auth-buttons {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-btn {
+    background: transparent;
+    border: 1px solid #3a3b58;
+    color: var(--text-primary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.auth-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-disabled);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-disabled);
+    font-size: 0.8rem;
+    margin: 10px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #3a3b58;
+}
+
+.divider span {
+    padding: 0 10px;
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\DashboardLayout.css                           ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\DashboardLayout.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+/* Главный контейнер на весь экран */
+.dashboard-root {
+    width: 100vw;
+    height: 100vh;
+    background: #0d0d16;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Оболочка, которая держит сайдбары и центр вместе */
+.dashboard-inner-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Уменьшаем расстояние, чтобы сайдбары прилипли к центру */
+    gap: -10px;
+    height: 90vh;
+}
+
+/* Тот самый ПОЛУКВАДРАТ (Центральный блок) */
+.workspace-center-43 {
+    /* Жестко фиксируем ширину, чтобы он был узким */
+    width: 480px !important;
+    height: 640px !important;
+    /* Пропорция 3:4 (вертикальный полуквадрат) */
+
+    background: #16162a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    z-index: 10;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+/* Твои PNG Сайдбары - ДЕЛАЕМ ИХ ОГРОМНЫМИ */
+.sidebar-container {
+    position: relative;
+    width: 500px !important;
+    /* Увеличили в 1.8 раза от оригинала */
+    height: 700px;
+    z-index: 5;
+}
+
+.sidebar-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* Растягивает твой PNG по всей новой ширине */
+}
+
+/* Контент поверх PNG */
+.sidebar-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 100px 60px;
+    /* Больше отступы для крупных PNG */
+    display: flex;
+    flex-direction: column;
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\DashboardScreen.css                           ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\DashboardScreen.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.dashboard-root {
+    width: 95vw;
+    height: 90vh;
+    aspect-ratio: 4 / 3;
+    /* Точная композиция из макета */
+    background: #121221;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-main);
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    box-shadow: var(--box-shadow-main);
+    border: 1.5px solid var(--active-border);
+    /* "Подсвеченный" иллюминатор */
+}
+
+/* Графы по углам */
+.graph-decor {
+    position: absolute;
+    width: 300px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.graph-decor.top-right {
+    top: -20px;
+    right: -20px;
+}
+
+.graph-decor.bottom-left {
+    bottom: -20px;
+    left: -20px;
+    transform: scaleX(-1) scaleY(-1);
+    /* Отражаем и переворачиваем */
+}
+
+.app-shell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+}
+
+/* Верхняя навигация */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    margin-bottom: 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #7b8fed, #d47ded);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.search-container {
+    flex: 0 1 500px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-pill);
+    padding: 4px 6px 4px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    flex: 1;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-button {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    border: none;
+    padding: 8px 24px;
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+.h-badge {
+    background: rgba(0, 0, 0, 0.3);
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #a0ff7b;
+    /* Зеленый значок H */
+}
+
+.user-profile-pill {
+    background: linear-gradient(135deg, #4c4f91, #2b2b4a);
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Сетка контента */
+.content-area {
+    flex: 1;
+    display: flex;
+    gap: 0;
+    height: calc(100% - 80px);
+}
+
+/* Сайдбары */
+.sidebar {
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-panel);
+    padding: 24px;
+    border: 1px solid var(--border-light);
+    height: 100%;
+    overflow: hidden;
+}
+
+.sidebar-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.sidebar-sub {
+    color: var(--text-disabled);
+    font-size: 0.75rem;
+    margin-bottom: 24px;
+}
+
+/* Логика кастомного ресайза стилизована под макет (тонкие линии) */
+.resizer-h {
+    width: 10px;
+    cursor: col-resize;
+    background: transparent;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.resizer-h:hover {
+    background: rgba(168, 85, 247, 0.2);
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\MainWorkspace.css                             ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\MainWorkspace.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.workspace-inner {
+    padding: 30px;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace-top-bar h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.workspace-top-bar p {
+    color: #7b7c9e;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.workspace-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    flex: 1;
+}
+
+.prompt-area label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    color: #7b7c9e;
+}
+
+.prompt-area textarea {
+    width: 100%;
+    height: 100px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    resize: none;
+    margin-bottom: 20px;
+}
+
+.sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.slider-track {
+    height: 6px;
+    background: #252541;
+    border-radius: 10px;
+}
+
+.slider-fill {
+    height: 100%;
+    background: #a855f7;
+    box-shadow: 0 0 10px #a855f7;
+    border-radius: 10px;
+}
+
+.btn-generate-main {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.btn-group-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action-outline {
+    flex: 1;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #7b7c9e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.image-viewer {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.image-viewer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.viewer-footer {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-refine {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-download-main {
+    background: #a855f7;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+}
+
+.refs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ref-placeholder {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\SidebarLeft.css                               ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\SidebarLeft.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.left-sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-item);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    color: var(--text-primary);
+}
+
+.icon-box {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Эффект активного элемента (неоновое свечение) */
+.active-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--radius-item);
+    border: 1.5px solid var(--active-border);
+    box-shadow: var(--active-shadow);
+    z-index: 0;
+}
+
+.nav-item span {
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+.nav-item .icon-box {
+    position: relative;
+    z-index: 1;
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\SidebarRight.css                              ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\SidebarRight.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.right-sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Вкладки */
+.tabs-header {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: var(--radius-item);
+    margin-bottom: 20px;
+}
+
+.tab-trigger {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+.tab-trigger.active {
+    color: var(--text-primary);
+}
+
+/* Свечение активной вкладки */
+.tab-glow {
+    position: absolute;
+    inset: 0;
+    background: rgba(168, 85, 247, 0.1);
+    border: 1px solid var(--active-border);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: 350px;
+}
+
+.history-item {
+    display: flex;
+    gap: 12px;
+    padding: 8px;
+    border-radius: var(--radius-item);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid transparent;
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.history-item.active {
+    border: 1px solid var(--neon-purple);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.history-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.hist-info p {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    color: #e0e0ed;
+}
+
+.hist-info span {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Карточка Upgrade */
+.upgrade-card {
+    margin-top: auto;
+    background: linear-gradient(135deg, #1e1e3f 0%, #111122 100%);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-dark);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.upgrade-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #7b8fed, #d47ded);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.upgrade-card p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.upgrade-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: var(--text-primary);
+    color: #000000;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: transform 0.1s;
+}
+
+.upgrade-btn:active {
+    transform: scale(0.98);
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\Sidebars.css                                  ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\Sidebars.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.sidebar-container {
+    position: relative;
+    width: 280px;
+    /* Ширина твоей картинки */
+    height: 700px;
+    /* Должна совпадать с высотой 4:3 блока */
+}
+
+.sidebar-bg-image {
+    width: 110%;
+    height: 110%;
+    object-fit: contain;
+    /* Слегка увеличиваем, чтобы не было пустых краев */
+    position: absolute;
+    top: -5%;
+    left: -4.3%;
+    /* Центрируем изображение */
+}
+
+.sidebar-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 50px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.align-right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.logo-text {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #a855f7, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+}
+
+.sidebar-section-info label {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.sidebar-section-info p {
+    color: #5b5c7e;
+    font-size: 0.75rem;
+    margin-bottom: 30px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.nav-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #7b7c9e;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 5px;
+    position: relative;
+}
+
+.nav-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.nav-row.active {
+    color: white;
+}
+
+.icon-sq {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.nav-row.active .icon-sq {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    border: none;
+}
+
+.glow-line {
+    position: absolute;
+    left: -30px;
+    width: 4px;
+    height: 20px;
+    background: #a855f7;
+    box-shadow: 0 0 10px #a855f7;
+    border-radius: 0 4px 4px 0;
+}
+
+.user-profile-pill {
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\WelcomeScreen.css                                       ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\WelcomeScreen.css ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+.welcome-container {
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #2a2b4a 0%, var(--bg-deep) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-header {
+    position: absolute;
+    top: 15%;
+    text-align: center;
+    z-index: 10;
+}
+
+.logo-text {
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #7b8fed, #d47ded);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.door-interaction-area {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 50px;
+    z-index: 10;
+}
+
+.open-the-door-text {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+.door-wrapper {
+    cursor: pointer;
+    transform-origin: center center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.door-image {
+    height: 400px;
+    width: auto;
+    object-fit: contain;
+}
+
+.white-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--text-primary);
+    pointer-events: none;
+    z-index: 100;
+}
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\index.css                                                          ║
+║ КАТЕГОРИЯ: CSS                                                               ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\index.css           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Цветовая палитра из макета */
+  --bg-deep: #121221;
+  --bg-dark: #16162a;
+  --bg-panel: rgba(255, 255, 255, 0.02);
+  --text-primary: #ffffff;
+  --text-secondary: #7b7c9e;
+  --text-disabled: #5b5c7e;
+
+  /* Неоновые градиенты и свечение */
+  --neon-blue: #6366f1;
+  --neon-purple: #a855f7;
+  --neon-pink: #d946ef;
+  --active-border: #a855f7;
+  --active-shadow: inset 0 0 15px rgba(168, 85, 247, 0.3), 0 0 15px rgba(168, 85, 247, 0.2);
+
+  /* Границы и тени */
+  --border-light: rgba(255, 255, 255, 0.05);
+  --border-dark: #32325d;
+  --box-shadow-main: 0 0 100px rgba(0, 0, 0, 0.8);
+
+  /* Радиусы закругления */
+  --radius-main: 40px;
+  --radius-panel: 24px;
+  --radius-item: 12px;
+  --radius-pill: 100px;
+
+  --primary-glow: rgba(138, 43, 226, 0.5);
+  --secondary-glow: rgba(0, 212, 255, 0.3);
+  --bg-dark: #0f0f1e;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: radial-gradient(circle at top right, #1e1e3f, #0f0f1e);
+  color: #e0e0ff;
+  overflow: hidden;
+  /* Запрещаем скролл страницы */
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 80%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Кастомный скроллбар для внутренних блоков */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-disabled);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+────────────────────────────────────────────────────────────────────────────────
+
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+КАТЕГОРИЯ: HTML (1 файлов)
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: index.html                                                             ║
+║ КАТЕГОРИЯ: HTML                                                              ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\index.html              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>neuronaft-app</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+────────────────────────────────────────────────────────────────────────────────
+
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+КАТЕГОРИЯ: JavaScript (2 файлов)
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: eslint.config.js                                                       ║
+║ КАТЕГОРИЯ: JavaScript                                                        ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\eslint.config.js        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+])
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: vite.config.js                                                         ║
+║ КАТЕГОРИЯ: JavaScript                                                        ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\vite.config.js          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+────────────────────────────────────────────────────────────────────────────────
+
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+КАТЕГОРИЯ: Python (1 файлов)
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: code.py                                                                ║
+║ КАТЕГОРИЯ: Python                                                            ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\code.py                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import os
+import argparse
+from pathlib import Path
+
+def should_skip_directory(dir_name):
+    """Проверяет, нужно ли пропускать директорию"""
+    skip_dirs = {
+        'node_modules', '.git', 'build', 'dist', 'coverage', 
+        '.next', '.nuxt', '.cache', 'assets', 'static',
+        'public', '.vscode', '.idea', '__pycache__', 'cache',
+        'logs', 'temp', 'tmp', 'vendor', 'bin', 'obj'
+    }
+    return dir_name in skip_dirs or dir_name.startswith('.')
+
+def should_skip_file(file_name):
+    """Проверяет, нужно ли пропускать файл"""
+    skip_files = {
+        'package.json', 'package-lock.json', 'yarn.lock',
+        'tsconfig.json', 'webpack.config.js', '.eslintrc.js',
+        '.prettierrc', 'babel.config.js', 'next.config.js',
+        'jest.config.js', 'vue.config.js', 'nuxt.config.js',
+        '.gitignore', '.env', '.env.local', 'README.md'
+    }
+    return file_name in skip_files
+
+def is_target_file(file_name):
+    """Проверяет, является ли файл целевым (JS/JSX/TS/TSX и другие исходные файлы)"""
+    target_extensions = {
+        '.js', '.jsx', '.ts', '.tsx', '.vue', '.svelte',
+        '.css', '.scss', '.less', '.html', '.htm', '.json',
+        '.py', '.java', '.cpp', '.c', '.h', '.cs', '.php',
+        '.rb', '.go', '.rs', '.swift', '.kt', '.dart'
+    }
+    return any(file_name.endswith(ext) for ext in target_extensions)
+
+def get_file_category(file_extension):
+    """Возвращает категорию файла для группировки"""
+    categories = {
+        '.js': 'JavaScript',
+        '.jsx': 'React JSX',
+        '.ts': 'TypeScript', 
+        '.tsx': 'React TypeScript',
+        '.vue': 'Vue',
+        '.svelte': 'Svelte',
+        '.py': 'Python',
+        '.html': 'HTML',
+        '.css': 'CSS',
+        '.scss': 'SCSS',
+        '.less': 'LESS',
+        '.json': 'JSON',
+        '.java': 'Java',
+        '.cpp': 'C++',
+        '.c': 'C',
+        '.cs': 'C#',
+        '.php': 'PHP',
+        '.rb': 'Ruby',
+        '.go': 'Go',
+        '.rs': 'Rust',
+        '.swift': 'Swift',
+        '.kt': 'Kotlin',
+        '.dart': 'Dart'
+    }
+    return categories.get(file_extension, 'Other')
+
+def format_file_header(file_path, relative_path, category):
+    """Форматирует заголовок файла"""
+    header = []
+    header.append("╔" + "═" * 78 + "╗")
+    header.append(f"║ ФАЙЛ: {relative_path:<70} ║")
+    header.append(f"║ КАТЕГОРИЯ: {category:<65} ║")
+    header.append(f"║ ПОЛНЫЙ ПУТЬ: {file_path:<64} ║")
+    header.append("╚" + "═" * 78 + "╝")
+    return '\n'.join(header)
+
+def format_file_footer():
+    """Форматирует подвал файла"""
+    return "\n" + "─" * 80 + "\n"
+
+def collect_source_files(root_dir, output_file):
+    """Рекурсивно собирает исходные файлы и записывает их в output_file"""
+    
+    root_path = Path(root_dir)
+    files_by_category = {}
+    total_files = 0
+    
+    print("🔍 Сканирую структуру проекта...")
+    
+    # Сначала собираем все файлы по категориям
+    for root, dirs, files in os.walk(root_dir):
+        # Удаляем директории, которые нужно пропустить
+        dirs[:] = [d for d in dirs if not should_skip_directory(d)]
+        
+        for file in files:
+            if should_skip_file(file):
+                continue
+                
+            if is_target_file(file):
+                file_path = Path(root) / file
+                relative_path = file_path.relative_to(root_path)
+                file_extension = file_path.suffix.lower()
+                category = get_file_category(file_extension)
+                
+                if category not in files_by_category:
+                    files_by_category[category] = []
+                
+                files_by_category[category].append((file_path, relative_path))
+                total_files += 1
+    
+    print(f"📁 Найдено {total_files} файлов в {len(files_by_category)} категориях")
+    
+    # Записываем файлы в выходной файл, сгруппированные по категориям
+    with open(output_file, 'w', encoding='utf-8') as out_f:
+        # Заголовок документа
+        out_f.write("=" * 80 + "\n")
+        out_f.write(f"ИСХОДНЫЙ КОД ПРОЕКТА\n")
+        out_f.write(f"Директория: {root_dir}\n")
+        out_f.write(f"Всего файлов: {total_files}\n")
+        out_f.write("=" * 80 + "\n\n")
+        
+        # Проходим по категориям в алфавитном порядке
+        for category in sorted(files_by_category.keys()):
+            files_in_category = files_by_category[category]
+            
+            # Заголовок категории
+            out_f.write("\n" + "■" * 80 + "\n")
+            out_f.write(f"КАТЕГОРИЯ: {category} ({len(files_in_category)} файлов)\n")
+            out_f.write("■" * 80 + "\n\n")
+            
+            # Сортируем файлы по пути
+            for file_path, relative_path in sorted(files_in_category, key=lambda x: str(x[1])):
+                try:
+                    # Записываем заголовок файла
+                    out_f.write(format_file_header(str(file_path), str(relative_path), category))
+                    out_f.write("\n\n")
+                    
+                    # Читаем и записываем содержимое файла
+                    with open(file_path, 'r', encoding='utf-8') as in_f:
+                        content = in_f.read().rstrip()  # Убираем лишние пробелы в конце
+                        out_f.write(content)
+                    
+                    # Записываем подвал файла
+                    out_f.write(format_file_footer())
+                    
+                    print(f"✅ Обработан: {relative_path}")
+                    
+                except UnicodeDecodeError:
+                    try:
+                        # Пробуем другую кодировку
+                        with open(file_path, 'r', encoding='cp1251') as in_f:
+                            content = in_f.read().rstrip()
+                            out_f.write(content)
+                        out_f.write(format_file_footer())
+                        print(f"✅ Обработан (Windows-1251): {relative_path}")
+                    except Exception as e:
+                        out_f.write(f"// ⚠️ Ошибка чтения файла: {e}\n")
+                        out_f.write(format_file_footer())
+                        print(f"❌ Ошибка: {relative_path} - {e}")
+                        
+                except Exception as e:
+                    out_f.write(f"// ⚠️ Ошибка чтения файла: {e}\n")
+                    out_f.write(format_file_footer())
+                    print(f"❌ Ошибка: {relative_path} - {e}")
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='📁 Сборщик исходного кода проекта - создает структурированный файл со всем кодом',
+        formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument('--input', '-i', default='.', 
+                       help='Входная директория (по умолчанию текущая)')
+    parser.add_argument('--output', '-o', default='project_code.txt',
+                       help='Выходной файл (по умолчанию project_code.txt)')
+    
+    args = parser.parse_args()
+    
+    input_dir = os.path.abspath(args.input)
+    output_file = args.output
+    
+    if not os.path.exists(input_dir):
+        print(f"❌ Ошибка: Директория {input_dir} не существует!")
+        return
+    
+    print("🚀 Запуск сборщика исходного кода...")
+    print(f"📂 Исходная директория: {input_dir}")
+    print(f"💾 Выходной файл: {output_file}")
+    print("-" * 60)
+    
+    collect_source_files(input_dir, output_file)
+    
+    print("-" * 60)
+    print(f"🎉 Сборка завершена успешно!")
+    print(f"📄 Все файлы сохранены в: {output_file}")
+
+if __name__ == "__main__":
+    main()
+────────────────────────────────────────────────────────────────────────────────
+
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+КАТЕГОРИЯ: React JSX (10 файлов)
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\App.jsx                                                            ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\App.jsx             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import { AuthProvider } from './context/AuthContext';
+import WelcomeScreen from './components/WelcomeScreen';
+import AuthScreen from './components/AuthScreen';
+import DashboardScreen from './components/Dashboard/DashboardScreen';
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<WelcomeScreen />} />
+        <Route path="/auth" element={<AuthScreen />} />
+        <Route path="/dashboard" element={<DashboardScreen />} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
+function App() {
+  return (
+    <AuthProvider>
+      <Router>
+        <AnimatedRoutes />
+      </Router>
+    </AuthProvider>
+  );
+}
+
+export default App;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\AuthScreen.jsx                                          ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\AuthScreen.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React, { useState, useEffect, useContext } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
+import { Mail, Apple, Globe, Layout } from 'lucide-react';
+import './AuthScreen.css';
+
+const loginImage = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000";
+
+const slides = [
+    { id: 1, title: 'Higgsfield Soul', desc: 'Create AI videos from text' },
+    { id: 2, title: 'Kling 3.0', desc: 'Next generation video synthesis' },
+    { id: 3, title: 'Nano Banana Pro', desc: 'Edit and regenerate image areas' },
+    { id: 4, title: 'Cinematic App', desc: 'Professional color grading AI' },
+];
+
+const AuthScreen = () => {
+    const [activeSlide, setActiveSlide] = useState(2);
+    const { login } = useContext(AuthContext);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveSlide((prev) => (prev + 1) % slides.length);
+        }, 5000);
+        return () => clearInterval(interval);
+    }, []);
+
+    const handleLogin = (provider) => {
+        login({ name: 'Thomas A. Anderson', provider });
+        navigate('/dashboard');
+    };
+
+    return (
+        <motion.div className="auth-container" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <div className="auth-card">
+                <div className="auth-slider-section">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={activeSlide}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="slider-image-container"
+                        >
+                            <img src={loginImage} alt="Slider" className="slider-image" />
+                            <div className="slider-overlay" />
+                            <div className="slider-text-content">
+                                <h2>{slides[activeSlide].title}</h2>
+                                <p>{slides[activeSlide].desc}</p>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
+
+                    <div className="progress-bars-container">
+                        {slides.map((slide, index) => (
+                            <div key={slide.id} className="progress-item" onClick={() => setActiveSlide(index)}>
+                                <span className={`progress-title ${activeSlide === index ? 'active' : ''}`}>{slide.title}</span>
+                                <div className="progress-track">
+                                    <motion.div
+                                        className="progress-fill"
+                                        initial={{ width: '0%' }}
+                                        animate={{ width: activeSlide === index ? '100%' : activeSlide > index ? '100%' : '0%' }}
+                                        transition={activeSlide === index ? { duration: 5, ease: "linear" } : { duration: 0 }}
+                                    />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="auth-form-section">
+                    <div className="auth-logo">
+                        <div className="logo-placeholder">⚛️</div>
+                        <h1 className="welcome-title">Welcome to Neuronaft</h1>
+                        <p className="welcome-subtitle">Sign in and continue creating</p>
+                    </div>
+
+                    <div className="auth-buttons">
+                        <button className="auth-btn" onClick={() => handleLogin('Google')}>
+                            <Globe size={18} color="#4285F4" /> Continue with Google
+                        </button>
+                        <button className="auth-btn" onClick={() => handleLogin('Apple')}>
+                            <Apple size={18} /> Continue with Apple
+                        </button>
+                        <button className="auth-btn" onClick={() => handleLogin('Microsoft')}>
+                            <Layout size={18} color="#00a4ef" /> Continue with Microsoft
+                        </button>
+                        <div className="divider"><span>OR</span></div>
+                        <button className="auth-btn" onClick={() => handleLogin('Email')}>
+                            <Mail size={18} /> Continue with Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </motion.div>
+    );
+};
+
+export default AuthScreen;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\DashboardLayout.jsx                           ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\DashboardLayout.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React, { useState } from 'react';
+import SidebarLeft from './SidebarLeft';
+import SidebarRight from './SidebarRight';
+import MainWorkspace from './MainWorkspace';
+import './DashboardLayout.css';
+
+const DashboardLayout = () => {
+    const [activeTab, setActiveTab] = useState('Generate');
+
+    return (
+        <div className="dashboard-root">
+            {/* Поиск вынесен вверх, чтобы не мешать 4:3 контейнеру */}
+            <div className="top-search-area">
+                <div className="search-pill">
+                    <input type="text" placeholder="Enter your request" />
+                    <button className="search-btn">Search <span className="h-badge">H</span></button>
+                </div>
+            </div>
+
+            <div className="dashboard-inner-container">
+                <SidebarLeft activeTab={activeTab} setActiveTab={setActiveTab} />
+
+                <div className="workspace-center-43">
+                    <MainWorkspace activeTab={activeTab} />
+                </div>
+
+                <SidebarRight />
+            </div>
+        </div>
+    );
+};
+
+export default DashboardLayout;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\DashboardScreen.jsx                           ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\DashboardScreen.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import SidebarLeft from './SidebarLeft';
+import SidebarRight from './SidebarRight';
+import MainWorkspace from './MainWorkspace';
+import './DashboardScreen.css';
+
+import graphImg from '../../assets/graph.png';
+import neuroLogo from '../../assets/neuro_logo.png';
+
+const DashboardScreen = () => {
+    const [leftWidth, setLeftWidth] = useState(240);
+    const [rightWidth, setRightWidth] = useState(260);
+    const [activeTab, setActiveTab] = useState('Generate');
+
+    const isResizingLeft = useRef(false);
+    const isResizingRight = useRef(false);
+
+    useEffect(() => {
+        const handleMouseMove = (e) => {
+            if (isResizingLeft.current) {
+                const newWidth = e.clientX - 40;
+                if (newWidth > 180 && newWidth < 350) setLeftWidth(newWidth);
+            }
+            if (isResizingRight.current) {
+                const newWidth = window.innerWidth - e.clientX - 40;
+                if (newWidth > 200 && newWidth < 400) setRightWidth(newWidth);
+            }
+        };
+        const stopResizing = () => {
+            isResizingLeft.current = false;
+            isResizingRight.current = false;
+        };
+        window.addEventListener('mousemove', handleMouseMove);
+        window.addEventListener('mouseup', stopResizing);
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove);
+            window.removeEventListener('mouseup', stopResizing);
+        };
+    }, []);
+
+    return (
+        <motion.div className="dashboard-root" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}>
+            <img src={graphImg} className="graph-decor top-right" alt="" />
+            <img src={graphImg} className="graph-decor bottom-left" alt="" />
+
+            <div className="app-shell">
+                <header className="top-nav">
+                    <div className="logo-section">
+                        <img src={neuroLogo} alt="Logo" className="nav-logo" />
+                        <span className="nav-brand">NEURONAFT</span>
+                    </div>
+
+                    <div className="search-container">
+                        <input type="text" placeholder="Enter your request" className="search-input" />
+                        <button className="search-button">
+                            <span>Search</span>
+                            <div className="h-badge">H</div>
+                        </button>
+                    </div>
+
+                    <div className="user-profile-pill">
+                        <span className="user-name">Thomas A. Anderson</span>
+                    </div>
+                </header>
+
+                <div className="content-area">
+                    <div style={{ width: leftWidth }}>
+                        <SidebarLeft activeTab={activeTab} setActiveTab={setActiveTab} />
+                    </div>
+
+                    <div className="resizer-h" onMouseDown={() => isResizingLeft.current = true} />
+
+                    <div style={{ flex: 1 }}>
+                        <MainWorkspace activeTab={activeTab} />
+                    </div>
+
+                    <div className="resizer-h" onMouseDown={() => isResizingRight.current = true} />
+
+                    <div style={{ width: rightWidth }}>
+                        <SidebarRight />
+                    </div>
+                </div>
+            </div>
+        </motion.div>
+    );
+};
+
+export default DashboardScreen;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\MainWorkspace.jsx                             ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\MainWorkspace.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React from 'react';
+import { Maximize2, RefreshCw, Download, Sparkles, ArrowUpCircle, Save } from 'lucide-react';
+import './MainWorkspace.css';
+
+const MainWorkspace = () => {
+    return (
+        <div className="workspace-inner">
+            <div className="workspace-top-bar">
+                <h1>Nano Banana Pro</h1>
+                <p>Advanced image generation & editing</p>
+            </div>
+
+            <div className="workspace-main-grid">
+                {/* Контролы */}
+                <div className="controls-panel">
+                    <div className="prompt-area">
+                        <label>Text prompt</label>
+                        <textarea defaultValue="Futuristic neon city, cyberpunk aesthetic, high detail, 8k..." />
+                    </div>
+
+                    <div className="sliders-stack">
+                        {[{ l: 'Creativity', v: 30 }, { l: 'Detail', v: 55 }, { l: 'Strength', v: 90 }].map(s => (
+                            <div key={s.l} className="slider-group">
+                                <div className="slider-label-row"><span>{s.l}</span> <span>{s.v}%</span></div>
+                                <div className="slider-track"><div className="slider-fill" style={{ width: `${s.v}%` }}></div></div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <button className="btn-generate-main"><Sparkles size={18} /> GENERATE</button>
+
+                    <div className="btn-group-row">
+                        <button className="btn-action-outline"><ArrowUpCircle size={16} /> Upscale</button>
+                        <button className="btn-action-outline"><Save size={16} /> Save</button>
+                    </div>
+                </div>
+
+                {/* Превью */}
+                <div className="preview-panel">
+                    <div className="image-viewer">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800" alt="Result" />
+                        <button className="btn-expand-overlay"><Maximize2 size={16} /></button>
+                        <div className="viewer-footer">
+                            <button className="btn-refine"><RefreshCw size={16} /> Refine</button>
+                            <button className="btn-download-main"><Download size={16} /> Download</button>
+                        </div>
+                    </div>
+
+                    <div className="history-references">
+                        <label>History / <span>References</span></label>
+                        <div className="refs-grid">
+                            {[1, 2, 3, 4].map(i => <div key={i} className="ref-placeholder" />)}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default MainWorkspace;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\SidebarLeft.jsx                               ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\SidebarLeft.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React from 'react';
+import { Bot, Zap, Image, Folder, Sparkles } from 'lucide-react';
+import leftBg from '../../assets/LeftSidebar.png';
+import './Sidebars.css';
+
+const menu = [
+    { id: 'Neural nets', icon: <Bot size={20} /> },
+    { id: 'Generate', icon: <Zap size={20} /> },
+    { id: 'Images', icon: <Image size={20} /> },
+    { id: 'Projects', icon: <Folder size={20} /> },
+    { id: 'Promty', icon: <Sparkles size={20} /> },
+];
+
+const SidebarLeft = ({ activeTab, setActiveTab }) => {
+    return (
+        <div className="sidebar-container left">
+            <img src={leftBg} className="sidebar-bg-image" alt="" />
+
+            <div className="sidebar-overlay">
+                <div className="brand-header">
+                    <h2 className="logo-text">NEURONAFT</h2>
+                </div>
+
+                <div className="sidebar-section-info">
+                    <label>Neurospace</label>
+                    <p>Select the features you need</p>
+                </div>
+
+                <nav className="sidebar-nav">
+                    {menu.map(item => (
+                        <div
+                            key={item.id}
+                            className={`nav-row ${activeTab === item.id ? 'active' : ''}`}
+                            onClick={() => setActiveTab(item.id)}
+                        >
+                            <div className="icon-sq">{item.icon}</div>
+                            <span className="nav-text">{item.id}</span>
+                            {activeTab === item.id && <div className="glow-line" />}
+                        </div>
+                    ))}
+                </nav>
+            </div>
+        </div>
+    );
+};
+
+export default SidebarLeft;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\Dashboard\SidebarRight.jsx                              ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\Dashboard\SidebarRight.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React from 'react';
+import { User, Globe, Star, Clock, LayoutGrid } from 'lucide-react';
+import rightBg from '../../assets/RightSidebar.png';
+import './Sidebars.css';
+
+const SidebarRight = () => {
+    return (
+        <div className="sidebar-container right">
+            <img src={rightBg} className="sidebar-bg-image" alt="" />
+
+            <div className="sidebar-overlay align-right">
+                <div className="user-profile-pill">
+                    <span>Thomas A. Anderson</span>
+                </div>
+
+                <div className="sidebar-section-info">
+                    <label>My space</label>
+                    <p>Everything you own</p>
+                </div>
+
+                <nav className="sidebar-nav">
+                    <div className="nav-row active reverse">
+                        <div className="icon-sq"><User size={20} /></div>
+                        <span className="nav-text">Profile</span>
+                    </div>
+                    <div className="nav-row reverse">
+                        <div className="icon-sq"><Globe size={20} /></div>
+                        <span className="nav-text">Community</span>
+                    </div>
+                    <div className="nav-row reverse">
+                        <div className="icon-sq"><Star size={20} /></div>
+                        <span className="nav-text">Favorites</span>
+                    </div>
+                    <div className="nav-row reverse">
+                        <div className="icon-sq"><Clock size={20} /></div>
+                        <span className="nav-text">History</span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    );
+};
+
+export default SidebarRight;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\components\WelcomeScreen.jsx                                       ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\components\WelcomeScreen.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import './WelcomeScreen.css';
+import doorImg from '../assets/door.png';
+
+const WelcomeScreen = () => {
+    const [isOpened, setIsOpened] = useState(false);
+    const navigate = useNavigate();
+
+    const handleOpenDoor = () => {
+        if (isOpened) return;
+        setIsOpened(true);
+        // Переход после завершения анимации
+        setTimeout(() => navigate('/auth'), 1500);
+    };
+
+    return (
+        <motion.div className="welcome-container" exit={{ opacity: 0 }}>
+            <div className="welcome-header">
+                <h1 className="logo-text">NEURONAFT</h1>
+                <p className="subtitle">Get the tools to upgrade your mind</p>
+            </div>
+
+            <div className="door-interaction-area">
+                <div className="open-the-door-text">OPEN<br />THE<br />DOOR</div>
+
+                <motion.div
+                    className="door-wrapper"
+                    onClick={handleOpenDoor}
+                    animate={isOpened ? {
+                        scale: 60,
+                        filter: "brightness(500%) drop-shadow(0px 0px 100px #ffffff)",
+                        opacity: 0
+                    } : {
+                        scale: 1,
+                        filter: "brightness(100%) drop-shadow(0px 0px 0px #ffffff)",
+                        opacity: 1
+                    }}
+                    transition={{ duration: 1.5, ease: "easeInOut" }}
+                >
+                    <img src={doorImg} alt="Door" className="door-image" />
+                </motion.div>
+            </div>
+
+            <AnimatePresence>
+                {isOpened && (
+                    <motion.div
+                        className="white-flash"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.8, delay: 0.7 }}
+                    />
+                )}
+            </AnimatePresence>
+        </motion.div>
+    );
+};
+
+export default WelcomeScreen;
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\context\AuthContext.jsx                                            ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\context\AuthContext.jsx ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React, { createContext, useState, useEffect } from 'react';
+
+export const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+    const [user, setUser] = useState(null);
+
+    useEffect(() => {
+        // Проверяем, есть ли сохраненный юзер при загрузке
+        const savedUser = localStorage.getItem('neuronaft_user');
+        if (savedUser) {
+            setUser(JSON.parse(savedUser));
+        }
+    }, []);
+
+    const login = (userData) => {
+        setUser(userData);
+        localStorage.setItem('neuronaft_user', JSON.stringify(userData));
+    };
+
+    const logout = () => {
+        setUser(null);
+        localStorage.removeItem('neuronaft_user');
+    };
+
+    return (
+        <AuthContext.Provider value={{ user, login, logout }}>
+            {children}
+        </AuthContext.Provider>
+    );
+};
+────────────────────────────────────────────────────────────────────────────────
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ ФАЙЛ: src\main.jsx                                                           ║
+║ КАТЕГОРИЯ: React JSX                                                         ║
+║ ПОЛНЫЙ ПУТЬ: C:\Users\MSI\Desktop\Neuro\neuronaft-app\src\main.jsx            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
+────────────────────────────────────────────────────────────────────────────────
